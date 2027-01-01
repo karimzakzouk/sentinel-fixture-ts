@@ -6,11 +6,8 @@ export const CATALOG = {
 export function calculateTotal(items, catalog = CATALOG) {
   let total = 0;
   for (const entry of items) {
-    const item = catalog[entry.sku];
-    if (!item) {
-      continue;
-    }
-    total += item.price * (entry.qty ?? 1);
+    const itemPrice = catalog[entry.sku].price;
+    total += itemPrice * (entry.qty ?? 1);
   }
   return total;
 }
